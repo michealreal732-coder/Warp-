@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* WARP design system — near-black surfaces, emerald accent. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+  --background: #08090a;
+  --surface: #0e1113;
+  --surface-2: #14181b;
+  --surface-3: #1a1f23;
+  --foreground: #f2f5f4;
+  --muted-foreground: #8b9491;
+  --primary: #10b981;
+  --primary-foreground: #04120c;
+  --secondary: #14181b;
+  --secondary-foreground: #f2f5f4;
+  --muted: #14181b;
+  --accent: #16211d;
+  --accent-foreground: #6ee7b7;
+  --destructive: #ef4444;
+  --destructive-foreground: #fff;
+  --border: #1e2427;
+  --input: #1e2427;
+  --ring: #34d399;
+  --card: #0e1113;
+  --card-foreground: #f2f5f4;
+}
+
+.dark {
+  --background: #08090a;
+  --surface: #0e1113;
+  --surface-2: #14181b;
+  --surface-3: #1a1f23;
+  --foreground: #f2f5f4;
+  --muted-foreground: #8b9491;
+  --primary: #10b981;
+  --primary-foreground: #04120c;
+  --secondary: #14181b;
+  --secondary-foreground: #f2f5f4;
+  --muted: #14181b;
+  --accent: #16211d;
+  --accent-foreground: #6ee7b7;
+  --destructive: #ef4444;
+  --destructive-foreground: #fff;
+  --border: #1e2427;
+  --input: #1e2427;
+  --ring: #34d399;
+  --card: #0e1113;
+  --card-foreground: #f2f5f4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: rgba(16, 185, 129, 0.3);
+  }
+  input,
+  textarea,
+  button,
+  select {
+    font-family: inherit;
+  }
+  /* Slim, dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #232a2d transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #232a2d;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .warp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .warp-glow {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18), 0 18px 60px -24px rgba(16, 185, 129, 0.45);
+  }
+  .warp-gradient-text {
+    background: linear-gradient(100deg, #ffffff 10%, #6ee7b7 55%, #10b981 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .warp-scroll-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .warp-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .animate-rise {
+    animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade {
+    animation: fade 0.3s ease both;
+  }
+  .animate-pop {
+    animation: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .animate-pulse-ring {
+    animation: pulseRing 1.8s ease-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* ── WARP motion layer ───────────────────────────────────────────────────────
+   Lightweight, GPU-friendly (transform/opacity only) so mobile stays smooth.
+   Every animation is disabled under prefers-reduced-motion at the bottom. */
+
+@keyframes warpPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes warpSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes warpScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes warpShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes warpLikePop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  60% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes warpFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1);
+  }
+}
+@keyframes warpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer utilities {
+  /* Page transition — applied to each routed page's root. */
+  .page-enter {
+    animation: warpPageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .anim-slide-up {
+    animation: warpSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .anim-scale-in {
+    animation: warpScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .anim-like {
+    animation: warpLikePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .anim-float {
+    animation: warpFloatUp 0.9s ease-out forwards;
+  }
+  .anim-spin {
+    animation: warpSpin 0.8s linear infinite;
+  }
+  /* Skeleton shimmer for loading states. */
+  .skeleton {
+    background: linear-gradient(90deg, #14181b 25%, #1c2226 50%, #14181b 75%);
+    background-size: 200% 100%;
+    animation: warpShimmer 1.4s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+  /* Consistent, subtle press feedback for every tappable control. */
+  .tap {
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .tap:active {
+    transform: scale(0.96);
+  }
+  .hover-lift {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px -16px rgba(16, 185, 129, 0.5);
+  }
+}
+
+/* Accessibility: honour the OS "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
